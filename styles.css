@@ -51,12 +51,20 @@ main {
     margin-bottom: 10px;
 }
 
-/* Limitar descripción a 3 líneas */
+/* Limitar descripción a 3 líneas (compatible) */
 .producto p {
     overflow: hidden;
+
+    /* Para WebKit (Chrome, Safari, Edge) */
     display: -webkit-box;
-    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    /* Propiedad estándar para compatibilidad futura */
+    display: box;
+    box-orient: vertical;
+    line-clamp: 3;
+
     text-overflow: ellipsis;
     margin-bottom: 5px;
 }
@@ -133,4 +141,37 @@ button:hover {
     font-weight: bold;
     text-align: right;
     margin-top: 10px;
+}
+
+/* Layout principal */
+main {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap; /* Permite que los items bajen si no hay espacio */
+}
+
+/* Contenedor productos y carrito */
+#productos-container {
+    flex: 3;
+}
+
+#carrito-container {
+    flex: 1;
+}
+
+/* Media query para pantallas pequeñas */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column; /* Apila productos y carrito */
+    }
+
+    #productos-container, 
+    #carrito-container {
+        flex: none;
+        width: 100%;
+    }
+
+    #carrito-container {
+        margin-top: 20px; /* Separación del carrito abajo */
+    }
 }
